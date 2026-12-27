@@ -23,8 +23,8 @@ Updated 2026-10-14. Work in progress; provisioning does not establish completion
 
 - D1: spawn-control, 42c76813-8fd1-4831-9500-5155eb1dab20, western North America.
 - R2: spawn-platform-artifacts, private, western North America.
-- Control Worker: https://spawn-control.hoa-preview.workers.dev. Health and authenticated CLI project listing verified; one existing project migrated.
-- Game hosts: spawn-game-01 through spawn-game-04 under hoa-preview.workers.dev. Slots 01/02 serve the Platform verification project's production/Sandbox; 03/04 are available. Each environment receives its own origin; slots are never reassigned across projects.
+- Control Worker: https://spawn-control.betterapps-hq.workers.dev. Health and authenticated CLI project listing verified; one existing project migrated.
+- Game hosts: spawn-game-01 through spawn-game-04 under betterapps-hq.workers.dev. Slots 01/02 serve the Platform verification project's production/Sandbox; 03/04 are available. Each environment receives its own origin; slots are never reassigned across projects.
 
 ## Account integration status (updated after paid activation)
 
