@@ -147,6 +147,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  /* Easier to tap, without moving anything around it. */
+  padding-block: 4px;
+  margin-block: -4px;
   font-size: 13px;
   font-weight: 550;
 }
@@ -272,7 +275,7 @@
   font-size: 13px;
 }
 .p-discovery-heading > .p-text-link {
-  margin-bottom: 5px;
+  margin-bottom: 1px;
   font-size: 11px;
 }
 .p-featured {
@@ -1957,7 +1960,7 @@
 }
 .p-builder-heading > .p-text-link {
   font-size: 11px;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 .p-builder-layout {
   display: grid;
