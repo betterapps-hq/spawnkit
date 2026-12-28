@@ -42,9 +42,25 @@ let answered: Choice | undefined
 const listeners = new Set<() => void>()
 
 export function subscribeToCookieChoice(listener: () => void) {
+  // The visitor may answer in another tab, or on a later page before they come back to this one.
+  function followSavedChoice() {
+    answered = undefined
+    if (cookieChoice() !== "accepted") stopAnalytics()
+    listener()
+  }
+  function onStorage({ key }: StorageEvent) {
+    if (key === storageKey || key === null) followSavedChoice()
+  }
+  function onPageShow({ persisted }: PageTransitionEvent) {
+    if (persisted) followSavedChoice()
+  }
   listeners.add(listener)
+  window.addEventListener("storage", onStorage)
+  window.addEventListener("pageshow", onPageShow)
   return () => {
     listeners.delete(listener)
+    window.removeEventListener("storage", onStorage)
+    window.removeEventListener("pageshow", onPageShow)
   }
 }
 

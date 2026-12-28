@@ -50,6 +50,25 @@ test("nothing loads from Google until a visitor accepts, and declining stops it"
   expect((await page.context().cookies(live)).filter((cookie) => cookie.name.startsWith("_ga"))).toEqual([])
 })
 
+test("declining in one tab stops counting in the others", async ({ page, baseURL }) => {
+  await openLiveSite(page, baseURL!)
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("spawn:analytics-cookies")) localStorage.setItem("spawn:analytics-cookies", "accepted")
+  })
+  await page.goto(`${live}/privacy`)
+  await ready(page)
+  const stopped = () =>
+    page.evaluate(() => Object.entries(window).find(([name]) => name.startsWith("ga-disable-"))?.[1])
+  await expect.poll(stopped).toBe(false)
+
+  const other = await page.context().newPage()
+  await other.goto(`${live}/privacy`)
+  await ready(other)
+  await other.getByRole("button", { name: "Cookie settings" }).click()
+  await other.getByRole("button", { name: "Decline" }).click()
+  await expect.poll(stopped).toBe(true)
+})
+
 test("sign-in never asks or counts", async ({ page, baseURL }) => {
   const google = await openLiveSite(page, baseURL!)
   await page.addInitScript(() => localStorage.setItem("spawn:analytics-cookies", "accepted"))
