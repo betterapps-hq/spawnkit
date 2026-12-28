@@ -1,0 +1,35 @@
+name: Temporary builder check
+on:
+  push:
+    branches: [fix/builder-libatomic]
+permissions:
+  contents: read
+jobs:
+  build-game:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker build -t builder apps/control-api
+      - name: Create a game
+        run: |
+          docker run --rm --user root --entrypoint bash -v "$PWD/../:/out" builder -c '
+            set -e; cd /tmp
+            pnpm dlx @spawnkit/cli create phaser my-game --physics arcade --yes
+            cd my-game; pnpm install --lockfile-only --ignore-scripts
+            node -e "
+              const fs=require(\"fs\"),path=require(\"path\"),files=[];
+              const walk=d=>{for(const n of fs.readdirSync(d)){if(n===\"node_modules\"||n===\".git\")continue;const p=path.join(d,n);fs.statSync(p).isDirectory()?walk(p):files.push({path:p,content:fs.readFileSync(p).toString(\"base64\")})}};
+              walk(\".\");fs.writeFileSync(\"/out/spawn-source.json\",JSON.stringify({files}));console.log(files.length,\"files\")"'
+      - name: Build it the way the service does
+        run: |
+          chmod 644 ../spawn-source.json
+          docker run --rm --user spawn-build --entrypoint bash -v "$PWD/../spawn-source.json:/tmp/spawn-source.json:ro" builder -c '
+            set -e; node --version; pnpm --version
+            node /opt/spawn/build-runner.mjs install
+            node /opt/spawn/build-runner.mjs build
+            ls -l /workspace/spawn-artifacts.json
+            cd /opt/spawn; node -e "import(\"sharp\").then(async s=>console.log(\"sharp\",(await s.default({create:{width:8,height:8,channels:3,background:\"red\"}}).webp().toBuffer()).length,\"bytes\"))"
+            ffmpeg -version | head -1'
