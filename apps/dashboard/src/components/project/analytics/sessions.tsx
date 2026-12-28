@@ -130,7 +130,10 @@ export function AnalyticsSessions({
                     <Tone>{session.release}</Tone>
                   </td>
                   <td>
-                    <button aria-label={`Inspect outcome for ${session.id}`} onClick={() => onSession(session)}>
+                    <button
+                      aria-label={`${session.issueId ? "Issue captured" : "No captured issues"}, inspect ${session.id}`}
+                      onClick={() => onSession(session)}
+                    >
                       <Tone tone={session.issueId ? "bad" : "good"}>
                         {session.issueId ? <CircleAlert className="size-3" /> : <Check className="size-3" />}
                         {session.issueId ? "Issue captured" : "No captured issues"}

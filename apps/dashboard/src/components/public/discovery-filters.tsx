@@ -58,7 +58,7 @@ export function DiscoveryFilters({
         </div>
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" className="p-filter-trigger" aria-label="Filter games">
+            <Button variant="outline" className="p-filter-trigger">
               <SlidersHorizontal size={16} /> Filters
               {selections.length > 0 && <span>{selections.length}</span>}
             </Button>

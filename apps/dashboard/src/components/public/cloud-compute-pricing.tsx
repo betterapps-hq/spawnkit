@@ -229,13 +229,7 @@ export function CloudComputePricing() {
                 </label>
               </div>
             )}
-            <Button
-              ref={addButton}
-              variant="outline"
-              disabled={!unusedRegions.length}
-              onClick={addRegion}
-              aria-label="Add region"
-            >
+            <Button ref={addButton} variant="outline" disabled={!unusedRegions.length} onClick={addRegion}>
               <Plus size={15} /> {unusedRegions.length ? `Add ${location(draftRegion).city}` : "All regions added"}
               {unusedRegions.length > 0 && <span>+{money(draftRate.production * 730)} / mo</span>}
             </Button>

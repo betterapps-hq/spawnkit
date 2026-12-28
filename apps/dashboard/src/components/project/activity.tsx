@@ -70,7 +70,7 @@ export function ProjectUsers({
       },
       {
         id: "details",
-        header: "",
+        header: () => <span className="sr-only">Details</span>,
         cell: ({ row }) => (
           <Button
             variant="ghost"

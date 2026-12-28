@@ -85,7 +85,7 @@ test("discovery exposes real genre and dimension filters", async ({ page }) => {
   await page.goto(`${testOrigins().stories}/iframe.html?id=public-site-publishing--published&viewMode=story`)
   await expect(page.locator(".p-game-tags")).toContainText("Arcade")
   await expect(page.locator(".p-game-tags")).toContainText("2D")
-  await page.getByRole("button", { name: "Filter games", exact: true }).click()
+  await page.getByRole("button", { name: "Filters", exact: true }).click()
   await page.getByRole("combobox", { name: "Dimension", exact: true }).click()
   await page.getByRole("option", { name: "3D", exact: true }).click()
   await expect(page.locator(".p-game-card")).toHaveCount(0)

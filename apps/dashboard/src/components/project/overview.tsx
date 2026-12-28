@@ -269,9 +269,9 @@ function ProjectCard({
       <div className={cn("flex min-w-0 flex-1 p-5", list ? "flex-wrap items-center gap-x-6 gap-y-3 p-4" : "flex-col")}>
         <div className={cn("min-w-0", list && "flex-1 basis-32")}>
           <div className="flex items-center justify-between gap-3">
-            <h3 className={cn("truncate font-semibold tracking-tight", featured ? "text-xl" : "text-base")}>
+            <h2 className={cn("truncate font-semibold tracking-tight", featured ? "text-xl" : "text-base")}>
               {project.name}
-            </h3>
+            </h2>
             <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">

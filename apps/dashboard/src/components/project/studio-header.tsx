@@ -227,7 +227,7 @@ function QuickNavigation({
         <Button
           ref={trigger}
           variant="outline"
-          aria-label="Search projects and pages"
+          aria-label="Jump to projects and pages"
           aria-keyshortcuts="Control+k Meta+k"
           className="h-9 w-9 gap-2 bg-background px-0 text-xs font-normal text-muted-foreground shadow-xs lg:w-48 lg:justify-start lg:px-3"
         >

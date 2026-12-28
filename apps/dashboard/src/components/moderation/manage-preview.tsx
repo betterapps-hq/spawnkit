@@ -530,7 +530,7 @@ export function ManagePreview({
                 </div>
               )}
               {loadState === "loading" ? (
-                <div className="manage-loading" aria-label="Loading community content" aria-busy="true">
+                <output className="manage-loading" aria-label="Loading community content" aria-busy="true">
                   {[1, 2, 3, 4].map((n) => (
                     <div key={n}>
                       <span />
@@ -538,7 +538,7 @@ export function ManagePreview({
                       <span />
                     </div>
                   ))}
-                </div>
+                </output>
               ) : loadState === "error" ? (
                 <div className="manage-empty">
                   <ShieldOff />

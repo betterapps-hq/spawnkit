@@ -179,7 +179,7 @@ export function SettingsForm({
             ) : undefined
           }
         />
-        <div className="settings-identity" aria-label="Project information">
+        <section className="settings-identity" aria-label="Project information">
           {hostname && (
             <div>
               <a href={`https://${hostname}`} target="_blank" rel="noreferrer">
@@ -206,7 +206,7 @@ export function SettingsForm({
               </a>
             </div>
           )}
-        </div>
+        </section>
         {saveState === "error" && (
           <p className="settings-error" role="alert">
             {saveError}

@@ -156,7 +156,7 @@ export function Overview({
               <>
                 <button
                   className="mt-4 flex w-fit max-w-full items-center gap-2 text-left text-sm hover:text-primary"
-                  aria-label={`View version ${live.number}`}
+                  aria-label={`View v${live.number}`}
                   onClick={() => onRelease(live)}
                 >
                   <Badge variant="secondary" className="shrink-0 font-mono">
