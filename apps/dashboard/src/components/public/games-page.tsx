@@ -91,7 +91,7 @@ export function GamesPage({
                 variant="outline"
                 onClick={surprise}
                 disabled={!published.length}
-                aria-label="Play a random game"
+                aria-label="Surprise me with a random game"
               >
                 <Dices size={18} />
                 <span>Surprise me</span>

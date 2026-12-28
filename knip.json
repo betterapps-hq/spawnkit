@@ -22,7 +22,12 @@
       "project": ["tests/**/*.ts", "scripts/**/*.mjs", "*.ts", "scripts/**/*.ts"]
     },
     "apps/dashboard": {
-      "entry": ["cloudflare.config.ts", "community-test-server.mjs", "docs-highlight.ts"],
+      "entry": [
+        "cloudflare.config.ts",
+        "community-test-server.mjs",
+        "docs-highlight.ts",
+        ".storybook/vitest.config.ts"
+      ],
       "project": ["src/**/*.{ts,tsx,css}"]
     },
     "apps/control-api": {

@@ -239,7 +239,7 @@ export function MediaStoragePreview({ scenario = "ready" }: { scenario?: MediaSc
                       <Clock3 size={20} />
                     </div>
                     <div>
-                      <h3>{media === "queued" ? "In the processing queue" : "Preparing media from version 12"}</h3>
+                      <h2>{media === "queued" ? "In the processing queue" : "Preparing media from version 12"}</h2>
                     </div>
                     <div className="safety-processing-steps">
                       <span data-done="true">

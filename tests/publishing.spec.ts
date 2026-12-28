@@ -215,7 +215,7 @@ test("release overview has one visit action and concise commit and date metadata
   await expect(page.getByRole("button", { name: "Rollback", exact: true })).toHaveCount(0)
   await expect(page.getByText("Global static hosting", { exact: true })).toHaveCount(0)
   const production = page.getByRole("region", { name: "Production deployment" })
-  await expect(production.getByRole("button", { name: "View version 1" }).locator("svg")).toHaveCount(0)
+  await expect(production.getByRole("button", { name: "View v1" }).locator("svg")).toHaveCount(0)
   await expect(production.getByText("ce494d3", { exact: true })).toBeVisible()
   await expect(production.getByText("Oct 15, 2026, 11:07 PM UTC", { exact: true })).toBeVisible()
   await expect(page.getByText("ce494d3", { exact: true })).toHaveCount(2)

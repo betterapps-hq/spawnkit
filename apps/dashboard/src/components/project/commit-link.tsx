@@ -9,7 +9,7 @@ export function CommitLink({ repository, sha }: { repository: string | null; sha
         href={`https://github.com/${repository}/commit/${sha}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`View commit ${sha} on GitHub`}
+        aria-label={`View commit ${sha.slice(0, 7)} on GitHub`}
       >
         <code>{sha.slice(0, 7)}</code>
       </a>

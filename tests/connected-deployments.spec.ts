@@ -25,7 +25,8 @@ test("connected promotion uses the reviewed source and production version, then 
   await expect(dialog.getByLabel("Source release")).toContainText("v1.8.0")
   await expect(dialog.getByLabel("Current production release")).toContainText("v1.7.2")
   await expect(dialog.getByRole("tab", { name: "Commits 5" })).toBeVisible()
-  await expect(dialog.getByRole("link", { name: "View commit 8e3a9c2 on GitHub", exact: true })).toHaveAttribute(
+  // The source release links to it by its full hash, then the list of commits by the short one.
+  await expect(dialog.getByRole("link", { name: "View commit 8e3a9c2 on GitHub", exact: true }).last()).toHaveAttribute(
     "href",
     "https://github.com/studio/thornwatch/commit/8e3a9c2"
   )
