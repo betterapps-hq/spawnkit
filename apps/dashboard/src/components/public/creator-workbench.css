@@ -172,7 +172,7 @@
   background: #69bda315;
   color: #b4e4cb;
   font-size: 10px;
-  opacity: 0.35;
+  opacity: 0.6;
   transition: opacity 0.3s;
 }
 .c-unit-proof > div[data-passed="true"] {
@@ -271,13 +271,16 @@
 .c-test-results [data-state="passed"] svg {
   color: #69bda3;
 }
-.c-test-results [data-state="queued"] {
+.c-test-results [data-state="queued"] svg {
   opacity: 0.45;
 }
 .c-test-results small {
   margin-left: auto;
   color: var(--muted-foreground);
   font-size: 9px;
+}
+.c-test-results [data-state="queued"] :is(span, small) {
+  color: color-mix(in srgb, var(--foreground) 65%, var(--card));
 }
 .c-test-run .mk-scene-footer > span {
   margin-left: auto;
