@@ -1,0 +1,86 @@
+.public-site .p-cookies {
+  --edge: #523699;
+  position: fixed;
+  z-index: 30;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 14px;
+  width: 420px;
+  padding: 20px;
+  border: 1px solid #dedbe6;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 16px 40px #1710222e;
+}
+.dark .public-site .p-cookies {
+  --edge: #7657bf;
+  border-color: #423d4d;
+  box-shadow: 0 16px 40px #0000008c;
+}
+.public-site .p-cookies:focus {
+  outline: none;
+}
+.p-cookies-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 3px 0 var(--edge);
+}
+.public-site .p-cookies h2 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.public-site .p-cookies p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.p-cookies-answers {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-bottom: 3px;
+}
+.public-site .p-cookies-answers a {
+  margin-right: auto;
+  padding: 10px 0;
+  color: var(--primary);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.p-cookies-answers [data-slot="button"] {
+  height: 44px;
+  padding-inline: 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 3px 0 var(--edge);
+}
+/* The border color would disappear into the button. */
+.public-site .p-cookies :focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+/* Keeps what the keyboard reaches clear of the banner. */
+html:has(.p-cookies) {
+  scroll-padding-bottom: 220px;
+}
+@media (max-width: 600px) {
+  .public-site .p-cookies {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
