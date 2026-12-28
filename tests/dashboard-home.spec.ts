@@ -9,7 +9,7 @@ const projectCards = (page: Page) =>
   page
     .getByRole("region", { name: "Your projects", exact: true })
     .getByRole("button")
-    .filter({ has: page.locator("h3") })
+    .filter({ has: page.locator("h2") })
 
 test("home filters combine with search and work in grid and list layouts", async ({ page }, testInfo) => {
   await openStory(page, "all-projects")

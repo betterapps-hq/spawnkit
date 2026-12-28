@@ -27,13 +27,15 @@ jobs:
       env: |
         CF_SEND_TELEMETRY=false
         DO_NOT_TRACK=1
-      # Tests write under work/, and the media processor's need FFmpeg.
+      # Tests write under work/, and the media processor's need FFmpeg. The dashboard's stories are tested in Chromium
+      # (apps/dashboard/.storybook/vitest.config.ts).
       prepare: |
         mkdir -p work
         sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       command: |
         pnpm verify
         pnpm exec playwright install --with-deps chromium
+        pnpm --filter @spawn/dashboard exec vitest run --config .storybook/vitest.config.ts
         pnpm test:telemetry-package
         pnpm test:cli-package
 

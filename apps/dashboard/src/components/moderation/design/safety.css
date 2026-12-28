@@ -956,6 +956,7 @@
   font-size: 11px;
 }
 .safety-skeletons {
+  display: block;
   padding: 0 18px;
 }
 .safety-skeletons > div {
@@ -2314,7 +2315,7 @@
   flex: 1;
   min-width: 190px;
 }
-.safety-processing h3 {
+.safety-processing h2 {
   font-size: 13px;
   font-weight: 550;
 }

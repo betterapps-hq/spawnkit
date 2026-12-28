@@ -164,7 +164,7 @@ function Failure({ error, retry }: { error: Error; retry: () => void }) {
 }
 function Loading() {
   return (
-    <div className="manage-loading" aria-label="Loading moderation data" aria-busy="true">
+    <output className="manage-loading" aria-label="Loading moderation data" aria-busy="true">
       {[1, 2, 3, 4].map((n) => (
         <div key={n}>
           <span />
@@ -172,7 +172,7 @@ function Loading() {
           <span />
         </div>
       ))}
-    </div>
+    </output>
   )
 }
 type Target = { game: ManagedGame; comment?: ManagedComment; action: ModerationDecision["action"] }

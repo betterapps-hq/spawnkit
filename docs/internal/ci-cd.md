@@ -5,8 +5,9 @@ The private repository is [AndrewCraswell/spawnkit](https://github.com/AndrewCra
 ## Checks and releases
 
 `CI` runs on pull requests and pushes to `main`: formatting, lint, types, unused code,
-configuration tests, coverage, production builds (including Storybook), generated-project
-smoke checks, telemetry-package checks, and Playwright desktop/mobile acceptance.
+configuration tests, coverage, production builds (including Storybook), every dashboard
+story in Chromium with an accessibility check, generated-project smoke checks,
+telemetry-package checks, and Playwright desktop/mobile acceptance.
 Tests use loopback fixture servers without deployment credentials.
 Browser jobs build the CLI and Storybook first, then exercise the packaged stories
 instead of waiting for development-time compilation on shared runners.

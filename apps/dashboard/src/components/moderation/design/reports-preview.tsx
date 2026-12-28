@@ -397,7 +397,7 @@ export function ReportsPreview({
             </div>
           </div>
           {state === "loading" ? (
-            <div className="safety-skeletons" aria-label="Loading reports" aria-busy="true">
+            <output className="safety-skeletons" aria-label="Loading reports" aria-busy="true">
               {[1, 2, 3, 4].map((n) => (
                 <div key={n}>
                   <span />
@@ -405,7 +405,7 @@ export function ReportsPreview({
                   <span />
                 </div>
               ))}
-            </div>
+            </output>
           ) : state === "error" ? (
             <Empty
               title="Reports couldn’t load"

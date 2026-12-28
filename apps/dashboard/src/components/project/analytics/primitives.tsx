@@ -201,7 +201,7 @@ export function Blank({ title, description, action }: { title: string; descripti
         <span />
         <span />
       </div>
-      <h3>{title}</h3>
+      <h2>{title}</h2>
       <p>{description}</p>
       {action}
     </div>

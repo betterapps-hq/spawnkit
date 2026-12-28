@@ -871,6 +871,7 @@
   line-height: 1.7;
 }
 .manage-loading {
+  display: block;
   padding: 0 22px;
 }
 .manage-loading > div {
