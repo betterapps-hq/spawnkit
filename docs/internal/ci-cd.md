@@ -57,8 +57,9 @@ release, preview update and close event refreshes the registry from all open sam
 PRs, preserving manual previews such as `latest`. Cleanup deletes only retired
 `spawnkit-dashboard-preview-pr-N` and `spawnkit-stories-preview-pr-N` Workers after
 checking they have no resource references; it verifies deletion and removes their API
-origins. Close events run `main` code, never the closed PR's code. A later reconciliation
-also retries cleanup left unfinished by a failed job. Superseded or closed PR updates
+origins. Close events run `main`'s scripts; only the workflow files come from the closed PR.
+GitHub doesn't run them for a PR closed with merge conflicts. A later reconciliation
+also retries cleanup that was skipped or left unfinished by a failed job. Superseded or closed PR updates
 fail before deployment. Cleanup marks prior GitHub preview deployments inactive.
 
 ## Secrets

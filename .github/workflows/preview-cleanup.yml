@@ -1,6 +1,7 @@
 name: Retire PR preview
 on:
-  pull_request_target:
+  # Not pull_request_target, which GitHub blocks on public repositories by default.
+  pull_request:
     types: [closed]
 permissions:
   contents: read
@@ -8,7 +9,8 @@ permissions:
   deployments: write
 jobs:
   cleanup:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Only pull requests that ci.yml gives a preview. Runs that Dependabot starts don't get the deploy secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
     uses: ./.github/workflows/release.yml
     with:
       environment: preview
