@@ -94,7 +94,7 @@ Production follows the configured production branch (default `main`); Sandbox fo
 
 ## Build and release behavior
 
-Sources require `package.json`, `game.config.json` and a frozen `pnpm-lock.yaml`. Archives are bounded to 2,000 files and 20 MiB expanded source, with traversal, links and credential files rejected. Builds use a pinned Node 24 container, an unprivileged user and a fresh filesystem. Dependency lifecycle scripts are disabled. The build command is `pnpm run build`, with static output in `dist`.
+Sources require `package.json`, `game.config.json` and a frozen `pnpm-lock.yaml`. Archives are bounded to 2,000 files and 20 MiB expanded source, with traversal, links and credential files rejected. Builds use a pinned Node 26 container, an unprivileged user and a fresh filesystem. Dependency lifecycle scripts are disabled. The build command is `pnpm run build`, with static output in `dist`.
 
 An immutable release is separate from its environment. Promotion and rollback change the environment pointer using the expected previous release. They never rebuild source or reverse database migrations. Requests use idempotency keys, and only one active deployment is allowed per environment. A scheduled recovery pass restarts queued jobs whose handoff was interrupted.
 

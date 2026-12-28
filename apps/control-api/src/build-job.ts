@@ -159,7 +159,7 @@ export class BuildJob extends DurableObject<Env> {
         deployment.release_id
       )
     ])
-    await this.log(id, "Starting isolated build with Node.js 24 and pnpm 12.")
+    await this.log(id, "Starting isolated build with Node.js 26 and pnpm 12.")
     const upload = await this.env.DATABASE.prepare("SELECT sha256 FROM uploads WHERE id=? AND project_id=?")
       .bind(deployment.upload_id, deployment.project_id)
       .first<{ sha256: string }>()
