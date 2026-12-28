@@ -339,10 +339,14 @@ test("AI investigation cancels safely, cites evidence, proposes a fix and export
   context
 }, info) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.clock.install()
   await open(page, "issue-investigation")
+  // The story's investigation ends by itself in under two seconds, so time stands still until it's canceled.
+  await page.clock.pauseAt(Date.now() + 60_000)
   await page.getByRole("button", { name: "Investigate with AI", exact: true }).click()
   await expect(page.getByText("Following the evidence")).toBeVisible()
   await page.getByRole("button", { name: "Cancel investigation" }).click()
+  await page.clock.resume()
   await page.getByRole("textbox", { name: "Additional context" }).fill("Check simultaneous checkpoint writes.")
   await page.getByRole("button", { name: "Start investigation" }).click()
   await expect(page.getByRole("tab", { name: "Findings", exact: true })).toBeVisible()

@@ -273,6 +273,8 @@ test("company footer links contact details and the published privacy policy", as
     .getByRole("link", { name: "Contact", exact: true })
     .click()
   await expect(page.getByRole("heading", { name: "Contact", exact: true })).toBeVisible()
+  // Another full page load. A click on a link that moves while the page loads gets lost.
+  await expect(page.locator(".public-site")).toHaveAttribute("data-ready", "true")
   await expect(page.getByRole("link", { name: "hello@spawnkit.cloud", exact: true })).toHaveAttribute(
     "href",
     "mailto:hello@spawnkit.cloud"

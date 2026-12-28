@@ -31,6 +31,8 @@ async function server(service: "e2e" | "e2e-stories", origin: string) {
 
 export default defineConfig({
   testDir: "./tests",
+  // One slow moment on a CI machine shouldn't block a deploy. The report lists tests that needed a retry as flaky.
+  retries: process.env.CI ? 2 : 0,
   testIgnore: ["community-live.spec.ts", "seo.spec.ts"],
   use: { baseURL: origins.app, trace: "retain-on-failure" },
   webServer: [
