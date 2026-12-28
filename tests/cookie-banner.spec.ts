@@ -5,6 +5,9 @@ const live = "https://spawnkit.cloud"
 // In development the page is hundreds of files, and each one takes a detour through the route below.
 test.slow()
 
+// Files can still be loading when a test ends. Left alone, their routes fail the test that runs next.
+test.afterEach(({ context }) => context.unrouteAll({ behavior: "ignoreErrors" }))
+
 const ready = (page: Page) =>
   expect(page.locator(".public-site")).toHaveAttribute("data-ready", "true", { timeout: 60_000 })
 
