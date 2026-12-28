@@ -66,9 +66,10 @@ export function PrivacyPolicyPage() {
         </p>
         <p>
           <strong>Website analytics.</strong> If you accept analytics cookies, Google Analytics records how you use our
-          public pages: the pages you open, the links you follow, your searches, the site you came from, your device and
-          browser, and your approximate location. It doesn't run in the dashboard, at sign-in or inside games. Nothing
-          loads from Google Analytics unless you accept.
+          public pages: the pages you open and how far you scroll, the links you follow, your searches, the forms you
+          start or send but not what you type in them, the site you came from, your device and browser, and your
+          approximate location. It doesn't run in the dashboard, at sign-in or inside games. Nothing loads from Google
+          Analytics unless you accept.
         </p>
         <p>
           <strong>Optional project telemetry.</strong> Games that enable SpawnKit telemetry can send events, errors and

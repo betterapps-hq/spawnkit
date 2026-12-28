@@ -45,7 +45,8 @@ export function subscribeToCookieChoice(listener: () => void) {
   // The visitor may answer in another tab, or on a later page before they come back to this one.
   function followSavedChoice() {
     answered = undefined
-    if (cookieChoice() !== "accepted") stopAnalytics()
+    const choice = cookieChoice()
+    if (choice === "declined" || choice === "ask") stopAnalytics()
     listener()
   }
   function onStorage({ key }: StorageEvent) {
