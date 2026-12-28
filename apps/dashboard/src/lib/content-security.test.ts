@@ -17,6 +17,10 @@ it("trusts the exact identity provider without trusting games as scripts or conn
   expect(policy).not.toContain("https://*.spawnkit.cloud")
   expect(directives["frame-ancestors"]).toBe("frame-ancestors 'none'")
   expect(directives["form-action"]).toBe("form-action 'self'")
+  // Google Analytics loads on public pages once a visitor accepts its cookies.
+  expect(directives["script-src"]).toContain("https://www.googletagmanager.com")
+  expect(directives["script-src"]).not.toContain("https://*.google.com")
+  expect(directives["connect-src"]).toContain("https://*.google-analytics.com")
   const consentPolicy = appSecurityHeaders(nonce, `pk_live_${btoa("clerk.spawnkit.cloud$")}`, true)[
     "Content-Security-Policy"
   ]

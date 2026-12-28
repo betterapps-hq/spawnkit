@@ -72,11 +72,12 @@
 }
 .p-footer-links a:hover,
 .p-footer-start a:hover,
-.p-footer-bottom a:hover {
+.p-footer-bottom a:hover,
+.p-footer-bottom button:hover {
   color: var(--foreground);
   text-decoration: underline;
 }
-.p-company-footer a:focus-visible {
+.p-company-footer :is(a, button):focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
@@ -93,7 +94,7 @@
   margin-left: auto;
   gap: 24px;
 }
-.p-footer-bottom a {
+.p-footer-bottom :is(a, button) {
   display: inline-flex;
   align-items: center;
   min-height: 40px;

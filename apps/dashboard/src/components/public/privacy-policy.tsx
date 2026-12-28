@@ -13,7 +13,7 @@ function PrivacyContact() {
 export function PrivacyPolicyPage() {
   return (
     <ContentPage title="Privacy policy" layout="article">
-      <p>Effective date: October 17, 2026</p>
+      <p>Effective date: December 27, 2026</p>
       <section aria-label="About this policy">
         <p>
           SpawnKit ("we", "us") operates the SpawnKit service. This policy explains how we handle personal information
@@ -65,6 +65,12 @@ export function PrivacyPolicyPage() {
           do inside the game.
         </p>
         <p>
+          <strong>Website analytics.</strong> If you accept analytics cookies, Google Analytics records how you use our
+          public pages: the pages you open, the links you follow, your searches, the site you came from, your device and
+          browser, and your approximate location. It doesn't run in the dashboard, at sign-in or inside games. Nothing
+          loads from Google Analytics unless you accept.
+        </p>
+        <p>
           <strong>Optional project telemetry.</strong> Games that enable SpawnKit telemetry can send events, errors and
           measurements selected by their developers. Records can include release, environment, temporary session
           identifiers and developer-supplied attributes. The SpawnKit logger does not capture events until the
@@ -102,6 +108,13 @@ export function PrivacyPolicyPage() {
           repositories. These providers also have their own privacy notices governing their services.
         </p>
         <p>
+          If you accept analytics cookies, Google also processes website analytics for us. Google explains{" "}
+          <a className="underline underline-offset-4" href="https://policies.google.com/technologies/partner-sites">
+            how it uses information from sites like ours
+          </a>
+          .
+        </p>
+        <p>
           We may disclose information when you direct us to do so, when necessary to comply with law, or to investigate
           abuse and protect people and the service. Access by people operating SpawnKit is limited to legitimate
           operational needs.
@@ -113,7 +126,7 @@ export function PrivacyPolicyPage() {
           SpawnKit subdomain does not make its developer's data practices the same as ours.
         </p>
       </section>
-      <section>
+      <section id="cookies">
         <h2>Cookies and local storage</h2>
         <p>
           We use cookies and similar storage for authentication, security and remembering interface preferences. Your
@@ -121,6 +134,12 @@ export function PrivacyPolicyPage() {
           You can clear browser storage or restrict cookies in your browser settings, although doing so may sign you out
           or prevent features from working. Clearing browser storage does not delete information already stored by
           SpawnKit or its providers.
+        </p>
+        <p>
+          With your permission, Google Analytics sets two cookies, _ga and _ga_L02YBN6LG2, for up to two years. They
+          hold a random number that tells one browser from another. Its advertising features are turned off. To change
+          your answer, choose Cookie settings at the bottom of any public page. If you decline, we stop counting your
+          visits and delete these cookies.
         </p>
       </section>
       <section>

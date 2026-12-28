@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Brand } from "../brand"
 import { useTheme } from "../theme-provider"
+import { CookieBanner } from "./cookie-banner"
 import "./public.css"
 import "./navigation.css"
 import "./footer.css"
@@ -74,6 +75,12 @@ const subscribe = () => () => {}
 export function PublicShell({ active, children }: { active: string; children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const [cookieSettings, setCookieSettings] = useState(false)
+  const cookieButton = useRef<HTMLButtonElement>(null)
+  function closeCookieSettings() {
+    if (cookieSettings) cookieButton.current?.focus()
+    setCookieSettings(false)
+  }
   function closeMenuOnEscape(event: KeyboardEvent<HTMLElement>) {
     if (event.key === "Escape") {
       setOpen(false)
@@ -91,6 +98,7 @@ export function PublicShell({ active, children }: { active: string; children: Re
       <a className="p-skip" href="#main">
         Skip to content
       </a>
+      <CookieBanner reopened={cookieSettings} onClose={closeCookieSettings} />
       <header className="p-header p-header-refined">
         <div className="p-header-inner">
           <Brand />
@@ -222,6 +230,9 @@ export function PublicShell({ active, children }: { active: string; children: Re
             <nav className="p-legal-links" aria-label="Legal">
               <a href="/privacy">Privacy policy</a>
               <a href="/terms">Terms of service</a>
+              <button ref={cookieButton} type="button" disabled={!ready} onClick={() => setCookieSettings(true)}>
+                Cookie settings
+              </button>
             </nav>
           </div>
         </div>
