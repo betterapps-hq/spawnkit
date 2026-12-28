@@ -3,6 +3,7 @@ import { createStartHandler, defaultStreamHandler } from "@tanstack/react-start/
 import { createServerEntry } from "@tanstack/react-start/server-entry"
 import { agentResource } from "./lib/agent-resources"
 import { appSecurityHeaders } from "./lib/content-security"
+import { coverResponse } from "./lib/game-cover"
 import { prepareKitAttribution } from "./lib/kit-attribution"
 import { kitDownload } from "./lib/kit-download"
 import { getGameSitemap } from "./lib/publishing"
@@ -13,6 +14,8 @@ export default createServerEntry({
   async fetch(request) {
     const resource = await agentResource(request)
     if (resource) return resource
+    const cover = await coverResponse(request)
+    if (cover) return cover
     const url = new URL(request.url)
     const kit = /^\/downloads\/kits\/([a-z0-9-]+)\.zip$/.exec(url.pathname)?.[1]
     const attribution =

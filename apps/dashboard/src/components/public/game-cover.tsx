@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
+import { coverPath } from "@/lib/game-cover"
 import type { PublishedGame } from "@/lib/publishing"
 
 export function GameCover({
@@ -127,11 +128,12 @@ export function GameCoverLink({
     >
       {game.coverUrl && !imageFailed ? (
         <img
-          src={game.coverUrl}
+          src={coverPath(game.coverUrl)}
           alt=""
           width={960}
           height={540}
-          decoding="async"
+          // The first cover belongs in the page's first frame, so painting waits for it to decode.
+          decoding={priority ? "sync" : "async"}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "low"}
           onError={() => setImageFailed(true)}
