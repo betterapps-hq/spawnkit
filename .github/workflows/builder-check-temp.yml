@@ -25,7 +25,7 @@ jobs:
               walk(\".\");fs.writeFileSync(\"/out/spawn-source.json\",JSON.stringify({files}));console.log(files.length,\"files\")"'
       - name: Build it the way the service does
         run: |
-          chmod 644 ../spawn-source.json
+          sudo chmod 644 ../spawn-source.json
           docker run --rm --user spawn-build --entrypoint bash -v "$PWD/../spawn-source.json:/tmp/spawn-source.json:ro" builder -c '
             set -e; node --version; pnpm --version
             node /opt/spawn/build-runner.mjs install
