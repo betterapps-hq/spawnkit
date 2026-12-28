@@ -8,6 +8,7 @@ import { prepareKitAttribution } from "./lib/kit-attribution"
 import { kitDownload } from "./lib/kit-download"
 import { getGameSitemap } from "./lib/publishing"
 import { crawlResponse, indexingHeaders } from "./lib/seo-response"
+import { addVisitCounter } from "./lib/visit-counter"
 
 const handler = createStartHandler(defaultStreamHandler)
 export default createServerEntry({
@@ -58,8 +59,10 @@ export default createServerEntry({
     ))
       secured.headers.set(name, value)
     // A nonce is unique to this HTML response, including its streamed hydration scripts.
-    if (secured.headers.get("content-type")?.includes("text/html"))
+    if (secured.headers.get("content-type")?.includes("text/html")) {
       secured.headers.set("cache-control", "private, no-store")
+      return addVisitCounter(request, secured, nonce)
+    }
     return secured
   }
 })
