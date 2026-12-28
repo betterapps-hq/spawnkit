@@ -17,7 +17,7 @@ jobs:
         run: |
           docker run --rm --user root --entrypoint bash -v "$PWD/../:/out" builder -c '
             set -e; cd /tmp
-            pnpm dlx @spawnkit/cli create phaser my-game --physics arcade --yes
+            pnpm dlx @spawnkit/cli@0.1.0 init my-game --add pixi --yes
             cd my-game; pnpm install --lockfile-only --ignore-scripts
             node -e "
               const fs=require(\"fs\"),path=require(\"path\"),files=[];
