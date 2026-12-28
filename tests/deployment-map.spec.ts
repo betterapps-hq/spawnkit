@@ -427,7 +427,8 @@ test("release review compares changes and exposes linked GitHub work", async ({ 
     animations: "disabled"
   })
   await page.setViewportSize({ width: 320, height: 720 })
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+  // The layout takes a moment to follow the new width.
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
   await expect(page.getByRole("button", { name: "Confirm rollback" })).toBeInViewport()
 })
 
